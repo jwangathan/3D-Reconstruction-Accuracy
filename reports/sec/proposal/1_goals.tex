@@ -1,0 +1,11 @@
+\section{Goals}
+\label{sec:Goals}
+
+For each reconstruction, I will use the same set of measurements and inputs to compare to the ground truth values. Although these methods have different forms of outputs, I will have a consistent scale-alignment with the same reference object in order for comparisons between methods to be fair. Ideally, each of these methods can be used to produce a 3D point cloud or depth map where I can pick two points to measure the distance. I will be evaluating the geometric accuracy using absolute and relative errors of tape-measured room dimensions, length ratios, corner angles, and wall planarity, as well as camera pose error. I will also perform tests to see how accuracy varies with the number of input views and scene sparsity, and I will track runtime and compute cost. My goals will be as follows:
+\begin{itemize}
+  \item \textit{Minimum: } Learn and implement the core components of three 3D reconstruction methods from each category, structure-from-motion, NeRF, and VGGT, and compare their geometric accuracies against self-recorded dimensions. Existing tools COLMAP, Nerfstudio, and the official VGGT repo will be used as a reference baseline.
+  \item \textit{Expected: } Implement all five 3D reconstruction methods and analyze their geometric accuracies based on the metrics above. 
+  \item \textit{Maximum: } Test a hybrid pipeline (e.g. comparing differences in 3DGS initialization with SfM vs feed-forward poses) and distinguish which methods are suited for different situations.
+\end{itemize}
+
+The expected outcome should be five self-implemented 3D vision methods that take in images as an input and can output a point cloud or depth map, with a quantitative and reproducible comparison of their geometric accuracies and an analysis of their success and failure points.

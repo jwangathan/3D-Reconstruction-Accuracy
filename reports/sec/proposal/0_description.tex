@@ -1,0 +1,22 @@
+\section{Description}
+\label{sec:Description}
+
+Methods for 3D reconstruction from 2D images are usually evaluated on how good the quality and appearance of their rendered outputs appear, but certain use cases place the value in the accuracy of the geometry. A reconstruction that looks photorealistic could still have inaccuracies like wrong lengths and depth, or curved edges where it should be straight. This project is meant to familiarize myself with this space of 3D vision by strengthening my foundations through classical methods and how improvements have been made to achieve the models we have today.
+
+My approach to this project will utilize multi-view image sets of several indoor rooms and compare the outputs to self-recorded ground-truth distances, such as ceiling heights, wall lengths, or doors and windows. Each image set will be reconstructed with the following methods:
+\begin{enumerate}
+    \item \textbf{Classical:} 
+    \begin{itemize}
+        \item Structure From Motion (SfM): recovers camera poses and sparse 3D points through feature matching
+    \end{itemize}
+    \item \textbf{Neural:}
+    \begin{itemize}    
+        \item Neural Radiance Fields (NeRF): trains a neural network per scene to render views and recover geometry with rays
+        \item 3D Gaussian Splatting: represents a scene as optimizable 3D Gaussians
+    \end{itemize}
+    \item \textbf{Feed-forward:} 
+    \begin{itemize}    
+        \item VGGT: a transformer that predicts cameras and depth from multiple images
+        \item DUSt3R/MASt3R: predicts 3D point maps from image pairs without camera poses
+    \end{itemize}
+\end{enumerate}
