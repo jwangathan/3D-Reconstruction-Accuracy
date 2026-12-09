@@ -1,0 +1,17 @@
+# Main env for our own code: classical SfM (models/classical), from-scratch NeRF
+# (models/neural), and scripts/. PyTorch is NOT listed: install it per platform (see README.md).
+name: cs444_final_proj
+channels:
+  - conda-forge
+dependencies:
+  - python=3.15
+  - pip
+  - pip:
+      - numpy
+      - scipy
+      - pandas
+      - matplotlib
+      - opencv-python
+      - pillow
+      - tqdm
+      - ipykernel

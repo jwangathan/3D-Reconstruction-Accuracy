@@ -1,0 +1,17 @@
+# COLMAP baseline (baselines/classic). Uses pycolmap 4.x, which has wheels for macOS, Linux and Windows.
+# PyTorch is NOT listed: install it per platform (see README.md).
+name: colmap_baseline
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - numpy
+      - scipy
+      - pandas
+      - matplotlib
+      - opencv-python
+      - pillow
+      - ipykernel
+      - pycolmap==4.2.1

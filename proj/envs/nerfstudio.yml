@@ -1,0 +1,14 @@
+# nerfstudio baseline (baselines/neural): nerfacto, splatfacto (3DGS via gsplat).
+# PyTorch + torchvision are NOT listed: install them per platform BEFORE nerfstudio (see README.md).
+# On Windows/Linux with an NVIDIA GPU, also install tiny-cuda-nn (see README.md).
+name: nerfstudio
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - numpy<2          # nerfstudio 1.1.x is not numpy-2 compatible
+      - nerfstudio==1.1.5
+      - gsplat==1.4.0
+      - ipykernel

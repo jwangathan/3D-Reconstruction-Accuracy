@@ -1,0 +1,34 @@
+# VGGT baseline (baselines/feed_forward, models/feed-forward/vggt.ipynb).
+# Needs the vggt repo cloned at models/feed-forward/vggt (see README.md).
+# PyTorch + torchvision are NOT listed: install them per platform (see README.md).
+name: vggt_baseline
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - numpy
+      - scipy
+      - pandas
+      - matplotlib
+      - opencv-python
+      - pillow
+      - tqdm
+      - ipykernel
+      # from vggt/requirements.txt
+      - huggingface_hub
+      - safetensors
+      - einops
+      - hydra-core
+      - omegaconf
+      - trimesh
+      - onnxruntime
+      - requests
+      - pydantic==2.10.6
+      - gradio==5.17.1
+      - viser==0.2.23
+      # VGGT's COLMAP export (demo_colmap.py / batch_np_matrix_to_pycolmap) needs these exact pins
+      - pycolmap==3.10.0
+      - pyceres==2.3
+      - git+https://github.com/jytime/LightGlue.git#egg=lightglue
