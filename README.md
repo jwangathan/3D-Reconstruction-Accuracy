@@ -1,4 +1,4 @@
-# How Accurate Is 3D Reconstruction, Really?
+# Accuracy of 3D reconstruction
 
 **Measuring real-world geometric accuracy of classical, radiance-field, and feed-forward 3D reconstruction from ordinary phone photos**
 
@@ -101,7 +101,3 @@ The captured images are not included because they show a private residence.
 - One scene and four measured lengths. The numbers show trends; they are not a benchmark.
 - The intrinsics are computed from EXIF and held fixed for my SfM.
 - VGGT runs without bundle adjustment because of memory limits on a laptop.
-
-## AI usage
-
-The SfM implementation is my own. I used AI assistants to explain concepts (the 8-point algorithm, P3P, intrinsics), to debug, to write throwaway scripts that checked my data structures, and to navigate the nerfstudio and VGGT APIs. The details are in the AI Usage section of the [report](reports/main.pdf).
