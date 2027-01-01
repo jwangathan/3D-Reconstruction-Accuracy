@@ -4,7 +4,7 @@
 |---|---|---|
 | `cs444_final_proj` | our own code: `models/classical`, `models/neural`, `scripts/`, `common/` | 3.15 |
 | `colmap_baseline` | `baselines/classic` (pycolmap 4.x) | 3.11 |
-| `vggt_baseline` | `baselines/feed_forward`, `models/feed-forward/vggt.ipynb` (pycolmap 3.10) | 3.11 |
+| `vggt_baseline` | `baselines/feed_forward` (pycolmap 3.10) | 3.11 |
 | `nerfstudio` | `baselines/neural` (nerfacto, splatfacto/3DGS) | 3.11 |
 
 `colmap_baseline` and `vggt_baseline` need different pycolmap versions, so they are separate envs.
@@ -51,8 +51,8 @@ The VGGT repo is not in git. Clone it, then install it into the env without its 
 (its `pyproject.toml` pins `numpy<2` and an old torch, which the yml file supersedes):
 
 ```bash
-git clone https://github.com/facebookresearch/vggt.git models/feed-forward/vggt
-pip install -e models/feed-forward/vggt --no-deps
+git clone https://github.com/facebookresearch/vggt.git baselines/feed_forward/vggt
+pip install -e baselines/feed_forward/vggt --no-deps
 python -c "import vggt; print(vggt.__file__)"
 ```
 

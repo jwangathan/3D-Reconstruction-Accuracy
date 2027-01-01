@@ -1,0 +1,11 @@
+# LaTeX build artifacts (main.pdf, proposal.pdf and fig/*.pdf are tracked on purpose)
+*.aux
+*.bak
+*.bbl
+*.blg
+*.brf
+*.log
+*.out
+*.fls
+*.synctex.gz
+*.fdb_latexmk

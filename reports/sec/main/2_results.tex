@@ -1,0 +1,80 @@
+\section{Results}
+
+\paragraph{Experimental Protocol}
+As mentioned in the previous section, I used a dataset of 113 images as the input for all 4 methods. Out of the dataset, three images were selected with overlapping portions of the image, but differences in translation, angle, and distance. Each of these images had 4 tape-measured lengths that annotate the same 3 views. There was no explicit train/test split for most methods, but nerfstudio utilized 99 training images and the remainder were not included.
+
+\paragraph{Reconstructions}
+% point cloud representations
+\begin{figure}[t]
+    \centering
+    \begin{subfigure}[b]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=0.95\columnwidth]{fig/point_cloud.pdf}
+        \caption{SfM}
+        \label{fig:pc_sfm}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=0.95\columnwidth]{fig/point_cloud_colmap.pdf}
+        \caption{COLMAP}
+        \label{fig:pc_colmap}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=0.95\columnwidth]{fig/point_cloud_vggt.pdf}
+        \caption{VGGT}
+        \label{fig:pc_vggt}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=0.95\columnwidth]{fig/point_cloud_nerf.pdf}
+        \caption{NeRF}
+        \label{fig:pc_nerf}
+    \end{subfigure}
+    \caption{3D point cloud representations}
+    \label{fig:pointclouds}
+\end{figure}
+
+We can see in Figure~\cref{fig:pointclouds} the point cloud visualization for each of the tested methods. The blue dots represent the 3D coordinates plotted into the 3D space, and the red arrows indicating the camera's position and viewing direction. In SfM, the cameras are much more tightly bundled towards the center, whereas COLMAP and NeRF are a little less dense around the origin, and VGGT being the least dense, but also the axes overall being shorter and more confined. However, in each diagram we can see that the cameras provide a coherent path around the room, mimicking my movements around the room and my changes in height, angle, and translation at each position. 
+
+As for the plotted 3D points, we can see in SfM and COLMAP that the representation is much more sparse compared VGGT and NeRF. The shape of the room is much less noticeable in the classical methods, with my SfM implementation having less shape and possibly more outliers than when compared to COLMAP, which is still somewhat sparse but has a more contained shape. On the other hand, VGGT has dense areas of points that give more structure and shape to the room, such as parts of a couch appearing. Lastly, the NeRF representation is the densest reconstruction, but also the most well defined, where we can clearly see a wall and floor defined, as well as the mask of a doorway and even a circular table in the center of the room. 
+
+\paragraph{Registration}
+
+For SfM, 97 of 113 images were actually included in the point cloud as opposed to COLMAP's 109, and 12,326 vs 12,179 points, so there was a comparable point count between the methods. We can see as steps move forward, there is moments of steady increases in the number of points registered, and others where there are large jumps. However, in the inlier ratio plot, it seems to be very noisy, with a general downward drift in inlier ratio (\cref{fig:registration}) from the initial steps onwards.
+
+% SFM training plot + inlier ratio
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\columnwidth]{fig/registration.pdf}
+    \caption{Registration and Inlier ratio plots}
+    \label{fig:registration}
+\end{figure}
+
+\paragraph{Reprojection Error}
+For SfM, the median reprojection error landed around 1.11px,compared to COLMAP's median of 0.76px. NeRF was not included since there is no explicit tracks, and VGGT is also excluded, since each of its points is unprojected from a single pixel with that view's predicted depth, so reprojecting into its source view returns 0 by construction. \Cref{fig:reproj} showws the distribution of track reprojection errors.
+% reprojection error curve
+\begin{figure}[t]
+    \centering
+    \begin{subfigure}[b]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=0.95\columnwidth]{fig/reproj_error.pdf}
+        \caption{SfM}
+        \label{fig:sfm_reproj}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\columnwidth}
+        \centering
+        \includegraphics[width=0.95\columnwidth]{fig/reproj_colmap.pdf}
+        \caption{COLMAP}
+        \label{fig:colmap_reproj}
+    \end{subfigure}
+    \caption{Reprojection error of Classical Methods}
+    \label{fig:reproj}
+\end{figure}
+
+\paragraph{Measurement accuracy}
+We can see from our overall table that every method, with the exception of SfM and a few outliers, stayed around or under $1.2\%$ relative error. This translates to about 1 inch error for the 79-inch door. When evaluating the mean, median, and max values of each method's relative error, COLMAP produced the best mean error, NeRF had the best median error, and VGGT had the lowest maximum. Additionally, NeRF didn't have reprojection error calculated, so the spread between different views was presented as a percentage. Full statistics and per-measurement results are in \cref{tab:rel_errors_stats,tab:measurement_errors} (Appendix).
+

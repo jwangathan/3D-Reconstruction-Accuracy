@@ -1,0 +1,33 @@
+\section{AI Usage}
+
+My main use case for AI involved doing research and understanding the inner workings of each of these methods. This includes the finer details of SfM and what the classical implementation may look like theoretically and mathematically. Some examples include calculating the intrinsic matrix, understanding how 8-point algorithms work, or evaluating how Perspective-n-Point is supposed to look:
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\columnwidth]{fig/sfm_ai.png} 
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\columnwidth]{fig/walkthrough.png} 
+\end{figure}
+
+Other uses of AI included debugging my code when running into shape errors or other errors, since self-implementation of SfM required lots of mathematical concepts that I was more unfamiliar with. I did use claude code within my directory, but only as a way for the agent to understand the context of my project and code with no implementation happening on the models themselves. I did utilize the AI to generate scripts for debugging my data structures, such as ensuring that my adjacency list was built properly. 
+
+At a certain point, my codebase was a bit messy and I struggled to manage all of the data structures and access points I had made, so I would use AI to ask questions about my older implementations to better understand where I needed to pass information around and pull information. Especially when it came time to display measurements, plots, and visualizations, I asked AI to help me understand where I needed to pull the necessary information to display the point cloud, triangulate values, and display the registration growth, as well as helpiung debug the syntax of matplotlib.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\columnwidth]{fig/display.png} 
+\end{figure}
+
+Additionally, since I implemented multiple baselines from different methods, I used AI to understand the documentation and how to access the information I needed from the different implementations. Specifically for nerfstudio, which is not optimized to be run on macbook, I had to debug a lot of errors with imports, cli commands, and their unique objects.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\columnwidth]{fig/nerfstudio_ai.png} 
+\end{figure}
+
+
+Another use of I had AI help me with was generating scripts for extracting datapoints from my sample images, where I could click to select two keypoints per image to help define the annotations for my sample to evaluate on. This was purely just for gathering keypoints from images reliably.
+
+Lastly, I used AI to help generate a slide deck from my finalized report. I went through and verified that all of the information was from my report and not fabricated by AI. 

@@ -1,0 +1,86 @@
+\section{Approach}
+
+\subsection{Overview}
+Going in, I knew that I wanted this project to have standardized inputs and outputs. Specifically, the inputs would consist of a single set of images, specifically sparse images of interiors, that would be passed into each method. While each of these methods have their own unique process, the outputs could be represented as point maps that represent the 3D space. From the same image set, a small set of samples was selected, intentionally selecting images that had overlapping portions of the image. By then selecting 2 points in each of these images, with each selected 2d pixel being the same real-world point, I could compare the ground-truth measurement between the physical points and the 3D points from each method's point cloud that represented the selected 2D points. \Cref{fig:pipeline} summarizes the evaluation pipeline.
+
+% pipeline
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig/pipeline.pdf}
+    \caption{Evaluation pipeline. All four methods receive the same image set and annotations, and every output passes through identical measurement extraction and leave-one-out scaling.}
+    \label{fig:pipeline}
+\end{figure*}
+
+Being unfamiliar with this space and wanting to dive deeper, I initially planned to self-implement all three categories and multiple methods within each, but settled down to just SfM after recognizing the scope of each of these methods and models. 
+
+
+\subsection{Data Capture}
+As mentioned previously, the domain of images I chose to work in would be images of interiors that would generally lack detail to evaluate how these methods work with scenes that lack more data than usual. The photos of a living room interior were gathered using my iPhone 17, ensuring that the AE/AF lock was on, HDR was off, and the zoom remained at 1x to maintain consistency in focal measurements and camera intrinsics across all images taken. In total, 113 photos were taken at varying locations throughout the living room, ensuring that I had variations in rotation, position around the room, angles, and heights, since I took pictures as I circled the room. With the original resolution at 4284x5712, I made the decision to downsize the resolution of these photos to 980x1280 to save on memory, time, and have more reliable feature matching. The cameras intrinsics were extracted using exiftool and its sensor dimensions~\cite{dpreview_iphone17}, specifically getting the focal length of the camera in (mm) as well as pixel length.
+
+The ground-truth measurements were gathered using a tape measurer, choosing defining edges and corners to measure along to ensure that the same edges can be identified when selecting coordinates in the evaluation process. I specifically chose to evaluate the door and objects around it since it was a defining part of the wall that had strong edges and didn't have any risk of change or movement between pictures, but was also a variety of angles and depth. Specifically, I measured the top edge of the door, the right edge of the door, the diagonal between corners in the door's panel designs, and the top edge of the floor mat.
+
+\subsection{Incremental SfM (self-implemented)}
+I implemented the standard incremental pipeline (\cref{alg:sfm}) from scratch in NumPy, using OpenCV for SIFT extraction, descriptor matching, and homography tests. 
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\columnwidth]{fig/sfm_keypoints_matches.pdf}
+    \caption{SfM feature extraction and matching for one image pair (IMG\_0186, IMG\_0187).
+    (a) SIFT keypoints detected in each image (3,452 and 6,318).
+    (b) Of the 297 total matches, 261 (87.9\%) are kept as RANSAC inliers (green; 80 shown)
+    and 36 are rejected as outliers (red; all shown).}
+    \label{fig:keypoints}
+\end{figure}
+
+\paragraph{Pairwise geometry.}
+SIFT keypoints~\cite{lowe2004sift} are matched between every image pair using Lowe's ratio test and a mutual nearest-neighbor check (\cref{fig:keypoints}). For each pair, I estimate the fundamental matrix $F$ with the normalized eight-point algorithm~\cite{hartley1997defense} inside RANSAC~\cite{fischler1981ransac}, scored by Sampson distance~\cite{hartley2004mvg}, and convert it to the essential matrix $E = K^\top F K$. Decomposing $E$ gives four candidate poses $(R, t)$ and I keep the one that places the most triangulated points in front of both cameras. Pairwise inliers are then linked into multi-view tracks with a union-find structure, so that each track corresponds to one physical point.
+
+\paragraph{Initialization.}
+Because every later pose is built on the first pair, a candidate pair must have a median triangulation angle of at least $16^\circ$, at least 90\% of its points in front of both cameras, a homography explaining at most 80\% of its inliers (otherwise the motion is nearly a pure rotation or the scene nearly planar, leaving depth unconstrained), and an $E$ consistent with at least 80\% of $F$'s inliers. Among valid candidates, I choose the pair with the most triangulated points.
+
+\paragraph{Registration.}
+Each iteration registers the unregistered image that observes the most existing 3D points. Its pose is estimated with P3P~\cite{haralick1994review}  inside RANSAC: three 2D-3D correspondences yield a quartic with up to four solutions, each converted to $(R, t)$ by Kabsch alignment~\cite{kabsch1976} and scored by reprojection error. New tracks are then triangulated between the new image and one registered view, keeping points with reprojection error below 4\,px, positive depth, and a triangulation angle of at least $2^\circ$. Unlike COLMAP, my pipeline performs no bundle adjustment: poses and points are never jointly refined after they are estimated.
+
+\begin{algorithm}[t]
+    \caption{Incremental SfM (self-implemented)}
+    \label{alg:sfm}
+    \small
+    \begin{algorithmic}[1]
+    \Require Images $\{I_k\}_{k=1}^{B}$, intrinsics $K$
+    \Ensure Poses $\{(R_k, t_k)\}$, sparse point cloud $\mathcal{X}$
+    \State Detect SIFT features in every $I_k$
+    \For{each image pair $(i,j)$}
+        \State Match descriptors (ratio test $0.75$, mutual nearest neighbor)
+        \State Estimate $F$ by normalized 8-point + RANSAC (Sampson, $2$\,px)
+        \State Keep pair if $\geq 20$ inliers and inlier ratio $\geq 0.15$
+        \State $E \gets K^\top F K$; project singular values to $(1,1,0)$
+    \EndFor
+    \State Link pairwise inliers into multi-view tracks (union-find)
+    \State Pick initial pair: median angle $\geq 16^\circ$, low homography fit, most points in front
+    \State Recover $(R,t)$ from $E$ by cheirality; triangulate (DLT) to initialize $\mathcal{X}$
+    \While{an unregistered image observes $\geq 20$ points of $\mathcal{X}$}
+        \State $I_n \gets$ unregistered image observing the most points of $\mathcal{X}$
+        \State $(R_n, t_n) \gets$ P3P + RANSAC on 2D--3D matches ($4$\,px)
+        \If{$< 15$ inliers or inlier ratio $< 0.25$} \textbf{break} \EndIf
+        \State Triangulate new tracks seen by $I_n$ and a registered view
+        \State Keep points with reprojection $< 4$\,px, positive depth, angle $\geq 2^\circ$
+    \EndWhile
+    \end{algorithmic}
+    \end{algorithm}
+
+\subsection{Baselines}
+\textbf{COLMAP}~\cite{schoenberger2016sfm,colmap_code} - Alongside my self-implementation of SfM for the classical method, I utilized the official COLMAP library to follow a similar implementation of incremental SfM using pycolmap. Using the same image set, features are extracted and exhasutively matched from each image, and then finishes with incremental mapping. A main difference between the COLMAP implementation and my self-implementation is its usage of bundle adjustment throughout the reconstruction process. Specifically, it runs local bundle adjustment after registering new images to keep incremental tracking fast and stable, and runs a final global bundle adjustment to eliminate accumulated error that propagate from the many iterations. The resulting output is a reconstruction model, where the point cloud and individual image poses can be constructed from.
+
+\textbf{NeRF} - For my neural category, I settled on the baseline implementation of NeRF, where I used the open-source framework nerfstudio~\cite{tancik2023nerfstudio,nerfstudio_code} to train their default model Nerfacto on the same input of images. Rather than raw images, NeRFs take in camera poses and intrinsics as input, so I utilized the outputs of my COLMAP model as the input for this method. The model was then run with 30k iterations of training. Our method SfM had fixed camera intrinsics, but this framework automatically adjusts and optimizes imperfect camera positions during training. As mentioned earlier, the model's objective is not to optimize geometry, but rather to optimize the rendering of the scene. The resulting output from the model is therefore the rendered color scene and the rays of its network, with an expected depth value for a pixel along its corresponding ray.
+
+\textbf{VGGT} - Lastly, I used the pretrained VGGT model~\cite{wang2025vggt,vggt_code} developed by facebook. This covers the feed-forward category, where the geometry gets predicted in a single pass through the model with learned prior. Using the original dataset, the images were first reshaped to be square, then adjusted to be a resolution of 518, and in one pas, every view can attend to each other. The model predicts then extrinsics, intrinsics, depth, and confidence of these depths per image, which then represents the reconstruction as the output. Due to memory issues, I made the decision to have no bundle adjustment, which also keeps it as a pure feed-forward method. 
+
+\subsection{Evaluation Protocol}
+For SfM, COLMAP, and VGGT, the endpoints themselves could be extracted to perform triangulation. The triangulation produced their corresponding 3D points, which the Euclidean distance was calculated from. On the other hand, for NeRF, the selected 2d points in the samples were translated to their corresponding 3D coordinate by finding the ray that passes through that pixel, and identifying the depth at that pixel value. This gives us the 3D coordinate value of these same keypoints. The scale was then determined by comparing the estimated distance compared to the actual measuremnt through $s = \frac{\text{ground-truth measurement}}{\text{estimated measurement}}$. However, rather than just using one of the samples to identify a scale, I decided to use a leave-one-out method, where the scale was determined by using the median of all of the other samples scales to apply to the current image we are examining. For example, given a set of four measurements and their respective estimated distances and absolute distance, when evaluating image 3, images 1,2, and 4 use their estimated distances and absolute distances to extract a scale value, and the median scale is multiplied to the estimated distance of image 3 to get the predicted distance, which is then compared to the absolute distance to evaluate for errors. The four measured lengths are showin in \cref{fig:measviews}. In general, I wanted to track absolute and relative error, as well as the error of reprojection.
+% samples
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig/measurement_views.pdf}
+    \caption{Measurement Views (a) door top 31.75 in, (b) door height 79.26 in, (c) mat width 29.5 in, (d) door tile diagonal 27.0 in}
+    \label{fig:measviews}
+\end{figure*}

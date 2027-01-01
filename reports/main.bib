@@ -57,55 +57,127 @@
 @String(CSVT = {IEEE TCSVT})
 
 
-
-@misc{Authors14,
- author = {FirstName LastName},
- title = {The frobnicatable foo filter},
- note = {Face and Gesture submission ID 324. Supplied as supplemental material {\tt fg324.pdf}},
- year = 2014
+% ---------- Classical geometry ----------
+@article{lowe2004sift,
+  author  = {David G. Lowe},
+  title   = {Distinctive Image Features from Scale-Invariant Keypoints},
+  journal = IJCV,
+  volume  = 60, number = 2, pages = {91--110}, year = 2004,
+  note    = {\url{https://www.cs.ubc.ca/~lowe/papers/ijcv04.pdf}}
+}
+@article{haralick1994review,
+  author  = {Robert M. Haralick and Chung-Nan Lee and Karsten Ottenberg and Michael N{\"o}lle},
+  title   = {Review and Analysis of Solutions of the Three Point Perspective Pose Estimation Problem},
+  journal = IJCV,
+  volume  = 13, number = 3, pages = {331--356}, year = 1994
+}
+@book{hartley2004mvg,
+  author    = {Richard Hartley and Andrew Zisserman},
+  title     = {Multiple View Geometry in Computer Vision},
+  edition   = {2nd},
+  publisher = {Cambridge University Press}, year = 2004
+}
+@article{hartley1997defense,
+  author  = {Richard I. Hartley},
+  title   = {In Defense of the Eight-Point Algorithm},
+  journal = PAMI,
+  volume  = 19, number = 6, pages = {580--593}, year = 1997
+}
+@article{fischler1981ransac,
+  author  = {Martin A. Fischler and Robert C. Bolles},
+  title   = {Random Sample Consensus: A Paradigm for Model Fitting with Applications to Image Analysis and Automated Cartography},
+  journal = {Communications of the ACM},
+  volume  = 24, number = 6, pages = {381--395}, year = 1981
+}
+@article{kabsch1976,
+  author  = {Wolfgang Kabsch},
+  title   = {A Solution for the Best Rotation to Relate Two Sets of Vectors},
+  journal = {Acta Crystallographica Section A},
+  volume  = 32, number = 5, pages = {922--923}, year = 1976
+}
+@inproceedings{schoenberger2016sfm,
+  author    = {Johannes L. Sch{\"o}nberger and Jan-Michael Frahm},
+  title     = {Structure-from-Motion Revisited},
+  booktitle = CVPR, year = 2016
+}
+@inproceedings{pan2024glomap,
+  author    = {Linfei Pan and D{\'a}niel Bar{\'a}th and Marc Pollefeys and Johannes L. Sch{\"o}nberger},
+  title     = {Global Structure-from-Motion Revisited},
+  booktitle = ECCV, year = 2024,
+  note      = {\url{https://arxiv.org/abs/2407.20219}}
 }
 
-@misc{Authors14b,
- author = {FirstName LastName},
- title = {Frobnication tutorial},
- note = {Supplied as supplemental material {\tt tr.pdf}},
- year = 2014
+% ---------- Radiance fields ----------
+@inproceedings{mildenhall2020nerf,
+  author    = {Ben Mildenhall and Pratul P. Srinivasan and Matthew Tancik and Jonathan T. Barron and Ravi Ramamoorthi and Ren Ng},
+  title     = {{NeRF}: Representing Scenes as Neural Radiance Fields for View Synthesis},
+  booktitle = ECCV, year = 2020,
+  note      = {\url{https://arxiv.org/abs/2003.08934}}
+}
+@article{kerbl20233dgs,
+  author  = {Bernhard Kerbl and Georgios Kopanas and Thomas Leimk{\"u}hler and George Drettakis},
+  title   = {{3D} Gaussian Splatting for Real-Time Radiance Field Rendering},
+  journal = TOG,
+  volume  = 42, number = 4, year = 2023,
+  note    = {\url{https://arxiv.org/abs/2308.04079}}
+}
+@inproceedings{tancik2023nerfstudio,
+  author    = {Matthew Tancik and Ethan Weber and Evonne Ng and Ruilong Li and Brent Yi and Justin Kerr and Terrance Wang and Alexander Kristoffersen and Jake Austin and Kamyar Salahi and Abhik Ahuja and David McAllister and Angjoo Kanazawa},
+  title     = {Nerfstudio: A Modular Framework for Neural Radiance Field Development},
+  booktitle = {ACM SIGGRAPH Conference Proceedings}, year = 2023
 }
 
-@article{Alpher02,
-author = {FirstName Alpher},
-title = {Frobnication},
-journal = PAMI,
-volume = 12,
-number = 1,
-pages = {234--778},
-year = 2002
+% ---------- Feed-forward ----------
+@inproceedings{wang2024dust3r,
+  author    = {Shuzhe Wang and Vincent Leroy and Yohann Cabon and Boris Chidlovskii and J{\'e}r{\^o}me Revaud},
+  title     = {{DUSt3R}: Geometric {3D} Vision Made Easy},
+  booktitle = CVPR, year = 2024,
+  note      = {\url{https://arxiv.org/abs/2312.14132}}
+}
+@inproceedings{leroy2024mast3r,
+  author    = {Vincent Leroy and Yohann Cabon and J{\'e}r{\^o}me Revaud},
+  title     = {Grounding Image Matching in {3D} with {MASt3R}},
+  booktitle = ECCV, year = 2024,
+  note      = {\url{https://arxiv.org/abs/2406.09756}}
+}
+@inproceedings{wang2025vggt,
+  author    = {Jianyuan Wang and Minghao Chen and Nikita Karaev and Andrea Vedaldi and Christian Rupprecht and David Novotny},
+  title     = {{VGGT}: Visual Geometry Grounded Transformer},
+  booktitle = CVPR, year = 2025,
+  note      = {\url{https://arxiv.org/abs/2503.11651}}
 }
 
-@article{Alpher03,
-author = {FirstName Alpher and  FirstName Fotheringham-Smythe},
-title = {Frobnication revisited},
-journal = {Journal of Foo},
-volume = 13,
-number = 1,
-pages = {234--778},
-year = 2003
+% ---------- Code used ----------
+@misc{colmap_code,
+  title        = {{COLMAP} and pycolmap},
+  howpublished = {\url{https://colmap.github.io}},
+  note         = {pycolmap 4.2.1}
+}
+@misc{nerfstudio_code,
+  title        = {Nerfstudio},
+  howpublished = {\url{https://docs.nerf.studio}},
+  note         = {nerfstudio 1.1.5, nerfacto model}
+}
+@misc{vggt_code,
+  title        = {{VGGT} official implementation},
+  howpublished = {\url{https://github.com/facebookresearch/vggt}},
+  note         = {Checkpoint \texttt{facebook/VGGT-1B}}
 }
 
-@article{Alpher04,
-author = {FirstName Alpher and FirstName Fotheringham-Smythe and FirstName Gamow},
-title = {Can a machine frobnicate?},
-journal = {Journal of Foo},
-volume = 14,
-number = 1,
-pages = {234--778},
-year = 2004
+% ---------- Web resources consulted ----------
+% Check each title against the page before submitting.
+@misc{gfg_bfmatcher,
+  title        = {Python {OpenCV} -- {BFMatcher()} Function},
+  howpublished = {GeeksforGeeks, \url{https://www.geeksforgeeks.org/python/python-opencv-bfmatcher-function/}},
+  note         = {Accessed Dec.\ 2026}
 }
-
-@inproceedings{Alpher05,
-author = {FirstName Alpher and FirstName Gamow},
-title = {Can a computer frobnicate?},
-booktitle = CVPR,
-pages = {234--778},
-year = 2005
+@misc{dpreview_iphone17,
+  title        = {{iPhone 17 Pro}, {Air}, and {17e} Compared: Photography},
+  howpublished = {DPReview, \url{https://www.dpreview.com/articles/8984493713/iphone-17-pro-air-17e-compared-photography/}},
+  note         = {Source for camera sensor specifications. Accessed Dec.\ 2026}
+}
+@misc{kabsch_blog,
+  title        = {Understanding the {Kabsch} Algorithm: A Step-by-Step Guide with {Python}},
+  howpublished = {Stackademic, \url{https://blog.stackademic.com/understanding-the-kabsch-algorithm-a-step-by-step-guide-with-python-a20d7dec7646}},
+  note         = {Accessed Dec.\ 2026}
 }

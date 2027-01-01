@@ -1,0 +1,22 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Private notes
+docs/
+
+# Data and run outputs (images of a private residence, COLMAP DBs, checkpoints)
+proj/data/
+proj/outputs/
+*.ckpt
+*.db
+*.zip
+
+# Third-party clone (see proj/envs/README.md)
+proj/baselines/feed_forward/vggt/
